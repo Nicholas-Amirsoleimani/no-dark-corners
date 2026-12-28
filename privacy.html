@@ -41,7 +41,7 @@
   result is sent so it can be ranked among that day's players, with a random code made for that day only. The game also
   sends play statistics (which rooms are opened and lit, how long they take, which buttons are pressed) so I can make
   better rooms. In Europe they are off unless you turn them on. Outside Europe they are on, and you can turn them
-  off in Settings. On iPhone and iPad, once you turn on Apple's Game Center,
+  off in Settings. On iPhone and iPad, while you are signed in to Apple's Game Center and have not turned it off in Settings,
   your Daily Challenge times and your achievements also go to Apple, which shows them there under your Game Center
   nickname. Nothing is sold, nothing else is shared, and our server never stores your internet address. Versions of the
   app before 1.1 send nothing at all (see <a href="#older">Older versions</a>).
@@ -61,7 +61,7 @@
   outline, corner snap, reduce motion, battery saver, play statistics) in a file inside the game's own storage on your
   device. Beside it, it keeps your Daily Challenge days (your times, the days in a row, a day's room you have started, a
   result waiting to be sent, the rooms it has fetched and the codes of the last few days, described below) and any play
-  statistics waiting to be sent. On iPhone and iPad it also keeps whether you have turned on Game Center
+  statistics waiting to be sent. On iPhone and iPad it also keeps whether Game Center is on
   (described below). While play statistics are on, it also keeps a note of your past visits: how many, on
   how many days, how long you played, and when and on which screen the last one ended. These files never leave your
   device through the game, apart from what the next section
@@ -79,8 +79,8 @@
   <h2>What the game sends, and why</h2>
   <p>The chapters' rooms never need the internet. Two things use it: the Daily Challenge, which fetches a new room
   each day and sends your result, and play statistics. Both go
-  only to the game's own server, which Cloudflare runs for me. On iPhone and iPad, Game Center is a third, once you
-  have turned it on; it goes to Apple, not to the game's server.</p>
+  only to the game's own server, which Cloudflare runs for me. On iPhone and iPad, Game Center is a third, while it
+  is on; it goes to Apple, not to the game's server.</p>
   <p><strong>The Daily Challenge.</strong> The game fetches each day's room and that day's ranking. The first time you
   light the day's room, it sends your result so it can be ranked among that day's players: the day's number and date,
   the room, your time, how many hints you took, where your lanterns stood, and the game's version and platform. Hints are
@@ -122,8 +122,10 @@
   keeping to send and the note of your past visits. The setting changes nothing else: every room and the Daily
   Challenge play the same.</p>
   <p><strong>Game Center (iPhone and iPad).</strong> Game Center is Apple's own service for games, and yours to use or
-  not. The game gives it nothing until you turn it on, in the game's Settings or with "Compare with friends" on a Daily
-  Challenge's result, and are signed in to Game Center. From then on the game gives Apple your time in each Daily
+  not. The game begins to use it after you have finished a Daily Challenge or a chapter, if you are signed in to Game
+  Center and have not turned it off in the game's Settings. If you are not signed in, Apple may ask you to sign in; if you
+  do not, the game leaves Game Center alone until you turn it on in Settings or tap "Compare with friends" on a Daily
+  Challenge's result. While you are signed in and it is on, the game gives Apple your time in each Daily
   Challenge that was ranked (that day's and the
   day before's too), with the challenge's number, and how far you are towards each achievement (such as rooms,
   chapters and
@@ -277,7 +279,7 @@
   <p>Cloudflare, Inc. runs the server, the database and the website for me, as my service provider, under its data
   processing terms; the database and the stored statistics are kept in eastern North America. Cloudflare also handles
   internet addresses to deliver and protect websites, under its own privacy policy. No one else receives anything from
-  the game, except Apple once you turn on Game Center on iPhone or iPad. On Android and on a computer,
+  the game, except Apple while Game Center is on, on iPhone or iPad. On Android and on a computer,
   "Get notified" in the game's Settings opens a sign-up form in your browser (the website's "Get notified" opens the same one), run by Tally (tally.so), a separate
   company: what you type there goes to Tally and to me, not through the game.</p>
 
@@ -305,14 +307,13 @@
   <ul>
     <li>The Daily Challenge is up to you: if you do not play it, no result is sent, and the rest of the game is the
     same.</li>
-    <li>Game Center is up to you: it is off until you turn it on, in the game's Settings or with "Compare with
-    friends", and the same row in
-    Settings turns it off again. The game plays the same either way.</li>
+    <li>Game Center is up to you: the game uses it only while you are signed in to it, and the Game Center row in the
+    game's Settings turns it off or on. The game plays the same either way.</li>
     <li>Play statistics in the app: Settings, then Privacy &amp; licences, then Play statistics, On or Off, in every
     country. Off stops them at once and deletes those waiting to be sent.</li>
     <li>Play statistics on the website: in Europe, the settings (the gear), then Play statistics. On the website they are
     always on outside Europe.</li>
-    <li>If you would rather the game sent nothing at all, leave Game Center off, open the game with your device's
+    <li>If you would rather the game sent nothing at all, turn Game Center off in its Settings, open the game with your device's
     internet connection already turned off, and keep it off while you play: every chapter room plays the same, but the
     Daily Challenge cannot fetch its room.</li>
     <li>Write to me with any question about your information (the address is below).</li>
@@ -328,8 +329,9 @@
   ranking: sending it, with its day code, is needed to give you that ranking, and I rely on my legitimate interest in
   running a fair daily ranking (Article 6(1)(f) of the EU's General Data Protection Regulation, and the same rule in the
   UK's). The brief use of your internet address to deliver and protect the service rests on the same interest. On iPhone
-  and iPad your times and achievements are given to Apple because you turned on Game Center, and only while you are
-  signed in to it: that rests on the same interest, and what Apple then does with them on Apple's own policy. Outside
+  and iPad your times and achievements are given to Apple only while you are signed in to Game Center and have not
+  turned it off in the game: that rests on my legitimate interest in showing you your place among your friends and your
+  achievements, and what Apple then does with them on Apple's own policy. Outside
   Europe, play statistics rest on my legitimate interest in finding and fixing rooms that are too hard, too easy or
   broken, with the least information that does it: no lasting ID, rough counts in place of exact ones, and launch codes
   removed after 90 days. In Europe they are sent only if you turn them on: that is your
@@ -343,7 +345,7 @@
     <li>It has no accounts and no sign-in of its own (Game Center's, on iPhone and iPad, is Apple's).</li>
     <li>It connects to the internet only for the Daily Challenge (the day's room, its ranking, your result and your
     hints), to send play statistics while they are on, to ask whether play statistics are on where you are, and, on
-    iPhone and iPad, for Game Center once you have turned it on.</li>
+    iPhone and iPad, for Game Center while it is on.</li>
     <li>It shows no ads and contains no tracking or advertising software, and no third-party code that collects data;
     its play statistics are its own, sent only to its own server.</li>
     <li>It does not ask for, and cannot reach, your contacts, photos, camera, microphone or location.</li>
@@ -412,8 +414,8 @@
   account, write to me and I will delete it.</p>
 
   <h2>Sharing with others</h2>
-  <p>No information from the game is sold to anyone, or shared with anyone but Apple, once you turn on
-  Game Center on iPhone or iPad; Cloudflare handles it only for me, as described above.
+  <p>No information from the game is sold to anyone, or shared with anyone but Apple, while
+  Game Center is on, on iPhone or iPad; Cloudflare handles it only for me, as described above.
   If the game ever sends anything new, this policy will be updated, and the game's App Store privacy details and its Data
   safety section on Google Play changed, before that version is released.</p>
 
