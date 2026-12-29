@@ -285,7 +285,10 @@ Challenge result (or its time in Game Center), came from the same player. I do n
   
   <h2>Who handles it</h2>
   <p>Cloudflare, Inc. runs the server, the database and the website for me, as my service provider, under its data
-  processing terms; the database and the stored statistics are kept in eastern North America. Cloudflare also handles
+  processing terms; the database and the stored statistics are kept in eastern North America. I look things up in a
+  second copy of the database, kept in the same region, so that the game never waits for me. It leaves out internet
+  addresses and what you sign in with, the scrambled form of your email address among it. What is changed or deleted in the database is changed
+  or deleted in that copy too, usually within minutes, and its restore points are kept for 30 days as well. Cloudflare also handles
   internet addresses to deliver and protect websites, under its own privacy policy. No one else receives anything from
   the game, except Apple while Game Center is on, on iPhone or iPad. On Android and on a computer,
   "Get notified" in the game's Settings opens a sign-up form in your browser (the website's "Get notified" opens the same one), run by Tally (tally.so), a separate
