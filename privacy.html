@@ -93,21 +93,21 @@
   of everyone's times; your days in a row are counted on your device. If you are offline, the result waits on your
   device and is sent when you are next online. The server refuses a result it can tell is impossible (faster than anyone
   can play, or with the wrong number of lanterns).</p>
-  <p><strong>Play statistics.</strong> While you play, the game notes when you open, light or leave a room, how long you
-  took, how many lanterns you moved, how far you got (how much of the room was lit, where your lanterns stood, how
-  often you undid, restarted or paused), the hints and buttons you pressed, the screens you open and for how long,
+  <p><strong>Play statistics.</strong> While you play, the game notes when you open, light or leave a room, how long you took, every lantern you put down, move or take back (which one, where, when, and how long you held it), how far you got (how much of the room was lit, how
+often you undid, restarted or paused), the hints and buttons you pressed, the screens you open and for how long,
   your settings and when you change them, your medals, the tutorial's steps, whether you share a result, when the game
   goes to the background and comes back, how long it and its rooms take to open, how smoothly it runs, how warm the
   device says it is, whether it last closed by itself, any error or failed connection it ran into (for example, a
   room that failed to load), when the device asks for memory back and when the game asks for a rating. It sends these notes in small batches, about once a minute, with the game's version (and
   the one before it) and platform, your device's model (on a computer, only whether it is a Steam Deck), its system version, its language and region setting, its
-  screen's size and refresh rate, whether dark mode or low power mode is on, and rough facts about your past play, always in
-  steps and never the exact number (such as "30 to 59 rooms"): how many rooms you have lit, on how many days you have
-  lit the Daily Challenge, how many days in a row and your longest run, how long ago you first and last played, about
-  how often and how long, how many hints you took, the chapter and screen you were last in, and the part of the day. Your device works these out itself. The notes of one launch are grouped by a launch code: a random
+  screen's size and refresh rate, whether dark mode or low power mode is on, and exact numbers about your past play: how many rooms you have lit, on how many days you have
+lit the Daily Challenge, how many of them without a hint, your best place there, how many days in a row and your longest run, how many days ago you first and last played, how many
+times and on how many days you have opened the game, how long you have played in all and in each room, how many hints you took, the room and screen you were last in, and the hour of your
+day (beside the time of a note, that tells your time zone). Your device works these out itself. The notes of one launch are grouped by a launch code: a random
   code the game
   makes each time it starts, and again each new day or when it comes back after half an hour away, keeps only in memory
-  and never saves, so nothing links one launch to the next. Notes not yet sent when a launch ends (the game closes, a
+and never saves, so no code links one launch to the next. The numbers, times and lanterns in the notes could still show that two launches, or a launch and a Daily
+Challenge result (or its time in Game Center), came from the same player. I do not match them up, and I do not try to find out who you are. Notes not yet sent when a launch ends (the game closes, a
   new day begins, or it comes back after half an hour away) are sent later in batches of their own, with no code at all;
   if the game closed, they wait on your device until it next opens. I use play statistics to find rooms that are too
   hard, too easy or broken, to fix errors, and to choose, order and measure new rooms (including the difficulty
@@ -157,8 +157,7 @@
   hints carry a random code made for that day only: it lets the server count your first result once and each hint once,
   and nothing else. Your browser makes a new code for each day, keeps it for that day and the two after it, and forgets
   it the first time you open the site after that. On the server, two days after the day stops taking results, the code is
-  replaced by a new random one (and the notes of the hints given are deleted), so the result can no longer be linked to
-  anything; the database's restore points, kept for 30 days in case something goes wrong, can still hold the old code
+  replaced by a new random one (and the notes of the hints given are deleted), so no code ties the result to your browser any more; the database's restore points, kept for 30 days in case something goes wrong, can still hold the old code
   until they expire. The website never uses a code for more than one day's room: a browser that kept one code for every
   day, as the website's first version did, deletes it the first time it opens the site again.</p>
   <p>Cloudflare, which runs the website, reports the country each visit comes from. Outside Europe (the European Union,
@@ -167,11 +166,12 @@
   website's server and database never store it (Cloudflare's own protection against abuse can record the address of a
   request it blocks).</p>
   <p>The website sends play statistics too, with a random code made each time the page opens and never stored. They are the game's notes (the screens you open, the buttons
-  you press, when you open, light or leave the day's room, how long you take, how far you get in a room, where you put your lanterns and when, the hints you take, the settings you change,
+  you press, when you open, light or leave the day's room, how long you take, how far you get in a room, where you put your lanterns and when, how long you hold each, the hints you take, the settings you change,
   how a search for a game, a rematch or a sign-in went, whether you share a result, when the page is hidden and shown again, how fast the page opened, and errors), with the website's version, the kind of
   device (phone, tablet or computer), its system's name (never its version), your browser's language, in one word where your visit came from (such as TikTok, Google or a
   friend's link; never the address of the page you came from), whether you have been here before, on how many days
-  you have lit the Daily Challenge in that browser and how your last one went (how long ago, whether you lit it, your time and whether you took a hint), in rough steps. Outside Europe they are always on; in
+  you have lit the Daily Challenge in that browser and how your last one went (how long ago, whether you lit it, your time and whether you took a hint). No code links one visit to the next. The times and lanterns in the notes could
+still show that two visits, or a visit and a result or an account, came from the same player; I do not match them up. Outside Europe they are always on; in
   Europe, or when the country is unknown, they are off unless you turn them on in the settings (the gear, then Play
   statistics). When they are off, the website
   sends none of these notes. Notes not yet sent when the page closes are lost; your browser keeps only your choice. Your past days
@@ -190,14 +190,14 @@
   improve the game. They carry no code and no address, so they say who you are only if you write it yourself: please leave
   out anything you would rather I did not keep, and email me if you want an answer. I keep a note until I no longer need
   it; if you want yours deleted, write to me with roughly when you sent it and what it said, and I will find it and delete it.</p>
-  <p>How long it is kept: each result's day code is replaced as described above, and results are kept as anonymous rows
-  (each day's ranking, and how hard each room really was). Play statistics are kept as anonymous rows: each note keeps the
+  <p>How long it is kept: each result's day code is replaced as described above, and results are kept with no name and no lasting ID
+  (each day's ranking, and how hard each room really was). Play statistics are kept with no name: each note keeps the
   time it happened, the time each batch arrived is cut to the hour, and the page's random code is removed, and error
   reports deleted, at most 90 days after they arrived. Internet addresses are never stored by the website's server or
   database.</p>
   <p>What the website stores about the Daily Challenge does not say who you are: there is no name, no address and no lasting ID with it (the
-  two exceptions are what you choose to write in a Feedback note, above, and a link made for one person, below). So I cannot find daily
-  results that are "yours", and I will not try to identify you to do so. If you race others or have an account, the website keeps what
+  two exceptions are what you choose to write in a Feedback note, above, and a link made for one person, below). So it does not tell me which
+  daily results are "yours", and I will not try to identify you to find out. If you race others or have an account, the website keeps what
   <a href="#rush-and-turf">Rush and Turf, and signing in</a> tells; if you have an account by email, write to me from that address, and I can
   find it. If you are in Europe, the law gives you
   rights over personal data about you (to see it, correct it, delete it, limit or object to its use, and to complain to
@@ -207,8 +207,8 @@
   internet address to deliver and protect the website rests on the same interest, and a Feedback note on my legitimate
   interest in hearing what players think. Your player in Rush and Turf rests on my legitimate interest in running fair games between
   players who asked to play. I keep your account because you asked for it (a contract, in the law's words). Outside Europe, play statistics rest on
-  my legitimate interest in finding and fixing rooms that are too hard, too easy or broken, with the least information
-  that does it: no lasting ID and rough counts in place of exact ones. In Europe they are sent only if you turn them on:
+  my legitimate interest in finding and fixing rooms that are too hard, too easy or broken, without your name, an account
+  or a lasting ID. In Europe they are sent only if you turn them on:
   that is your consent, and you can take it back in the settings (the gear, then Play statistics) at any time.</p>
   <p><strong>Links made for one person.</strong> I sometimes send someone (a video maker, for example) a link to a page
   of rooms from the app: nodarkcorners.app/c/ followed by a short code. It opens the demo, nodarkcorners.app/demo, which
@@ -216,7 +216,7 @@
   link's code, so I can see how those rooms were played; the code may be that person's name. Your browser keeps the code
   only until you close the tab. Unlike the rest of the
   website's notes, these can say who you are, and the code ties together every visit by that link, on any device that
-  opens it. They are deleted at most 90 days after they arrived, and the anonymous copy kept afterwards leaves the
+  opens it. They are deleted at most 90 days after they arrived, and the copy kept afterwards leaves the
   code out. If you were sent such a link, write to me and I will find and delete the notes that carry its code. I also
   keep a list of the links I have made, each with the name I typed for it, so that only those are counted; ask, and I will
   delete yours from it. The page sends no results, and your progress on it stays in your browser. Otherwise these notes
@@ -288,13 +288,13 @@
     <li><strong>Day codes:</strong> your device keeps each one for its day and the two after it, and forgets it the
     first time the game, or the website, is opened after that (if that day's result is still waiting to be sent, once it
     has gone). On the server, two days after a day stops taking results, each result's code is replaced by a new random
-    one and the notes of the hints given are deleted, so the result can no longer be linked to anything. The database's
-    own restore copies, which Cloudflare keeps for 30 days so that a mistake can be undone, hold the old code until they
+    one and the notes of the hints given are deleted, so no code ties the result to your device any more. The database's
+own restore copies, which Cloudflare keeps for 30 days so that a mistake can be undone, hold the old code until they
     expire; they are used for nothing else.</li>
-    <li><strong>Daily results:</strong> kept as anonymous rows: each day's ranking, and how hard each room really
+    <li><strong>Daily results:</strong> kept with no name and no lasting ID: each day's ranking, and how hard each room really
     was. An account on the website also keeps your own days, as described above.</li>
     <li><strong>Play statistics:</strong> Launch codes are removed after 90 days, and error reports are deleted after 90
-    days; what remains is kept as anonymous statistics: each note keeps the time it happened, and the time each batch
+    days; what remains is kept, with no name and no code: each note keeps the time it happened, and the time each batch
     arrived is cut to the hour.</li>
     <li><strong>Internet addresses:</strong> never stored by our server or database. (When you sign in on
     the website, a scrambled form of the address is used for a day or two to count codes and wrong passwords, as described
@@ -321,7 +321,7 @@
 
   <h2>Your rights</h2>
   <p>Nothing our server keeps from the game says who you are: there is no account, no name, no address and no lasting ID in
-  it. So I cannot find anything in it as "yours", and I will not try to identify you to do so. What the website keeps of a
+it. So it does not tell me which of it is "yours", and I will not try to identify you to find out. What the website keeps of a
   player, an account, a Feedback note or a link made for one person is described above, with how to have it deleted. If you are in Europe, the law gives you rights over personal data about
   you (to see it, correct it, delete it, limit or object to its use, and to complain to your data protection
   authority); write to me and I will answer within a month.</p>
@@ -333,8 +333,8 @@
   turned it off in the game: that rests on my legitimate interest in showing you your place among your friends and your
   achievements, and what Apple then does with them on Apple's own policy. Outside
   Europe, play statistics rest on my legitimate interest in finding and fixing rooms that are too hard, too easy or
-  broken, with the least information that does it: no lasting ID, rough counts in place of exact ones, and launch codes
-  removed after 90 days. In Europe they are sent only if you turn them on: that is your
+  broken, without your name, an account or a lasting ID, and with launch codes
+removed after 90 days. In Europe they are sent only if you turn them on: that is your
   consent, and you can take it back in Settings at any time.</p>
   <p><strong>California and other US states:</strong> I do not sell or share personal information, and I do not use it
   for advertising.</p>
