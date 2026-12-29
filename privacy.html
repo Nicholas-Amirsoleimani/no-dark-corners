@@ -43,9 +43,10 @@
   better rooms. In Europe they are off unless you turn them on. Outside Europe they are on, and you can turn them
   off in Settings. On iPhone and iPad, while you are signed in to Apple's Game Center and have not turned it off in Settings,
   your Daily Challenge times and your achievements also go to Apple, which shows them there under your Game Center
-  nickname. Nothing is sold, nothing else is shared, and our server never stores your internet address. Versions of the
+  nickname. Nothing is sold, nothing else is shared, and our server never stores the internet address the game sends from. Versions of the
   app before 1.1 send nothing at all (see <a href="#older">Older versions</a>).
-  The website sends your Daily Challenge result and play statistics too (outside Europe always). It also keeps a player for
+  The website sends your Daily Challenge result and play statistics too (outside Europe always). Outside Europe it also
+  keeps your internet address, the area it points to, and a code in a cookie that tells it when you come back. It keeps a player for
   you if you play Rush or Turf (the people you play see its name, picture and Elo), an account if you sign in, and what you
   type in its Feedback box if you press Send.</p>
   <p>On this page, "Europe" means the countries of the European Union (with its outermost regions, such as France's
@@ -141,9 +142,9 @@ Challenge result (or its time in Game Center), came from the same player. I do n
   It looks at the country Cloudflare reports for a request only to tell whether play statistics start on or off where you are, and which of the rules below on
   how long they are kept holds. What the website keeps is described below.</p>
   <p><strong>What the server sees for a moment.</strong> Like every online service, the server receives your internet
-  address with each request. It is used only while the request is answered: to deliver it, to limit how many requests
-  one connection can make, and to work out the country. Our server and database never store it (Cloudflare's own
-  protection may record the address of a request it blocks, under Cloudflare's privacy policy).</p>
+  address with each request the game sends. It is used only while the request is answered: to deliver it, to limit how many requests
+  one connection can make, and to work out the country. Our server and database never store it (what the website
+  keeps is described below; Cloudflare's own protection may record the address of a request it blocks, under Cloudflare's privacy policy).</p>
   <p><strong>What the game never collects:</strong> your name, email address, phone number or any account (Apple ID, Google
   account, Steam account); your Game Center nickname and friends; your contacts, photos, camera, microphone or precise
   location; advertising identifiers or your device's own identifiers; your internet address. No code the game sends is
@@ -157,21 +158,28 @@ Challenge result (or its time in Game Center), came from the same player. I do n
   hints carry a random code made for that day only: it lets the server count your first result once and each hint once,
   and nothing else. Your browser makes a new code for each day, keeps it for that day and the two after it, and forgets
   it the first time you open the site after that. On the server, two days after the day stops taking results, the code is
-  replaced by a new random one, on the notes of the hints given too (in Europe those notes are deleted), so no code ties the result to your browser any more; the database's restore points, kept for 30 days in case something goes wrong, can still hold the old code
-  until they expire. The website never uses a code for more than one day's room: a browser that kept one code for every
-  day, as the website's first version did, deletes it the first time it opens the site again.</p>
-  <p>Cloudflare, which runs the website, reports the country each visit comes from. Outside Europe (the European Union,
-  Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland) the server keeps the country a result or a batch of
-  play statistics comes from; in Europe, or when the country is unknown, it keeps none. Your internet address is used only to answer the request: the
-  website's server and database never store it (Cloudflare's own protection against abuse can record the address of a
-  request it blocks).</p>
-  <p>The website sends play statistics too, with a random code made each time the page opens and never stored. They are the game's notes (the screens you open, the buttons
+  replaced by a new random one, on the notes of the hints given too (in Europe those notes are deleted), so that code no longer ties the result to your browser; the database's restore points, kept for 30 days in case something goes wrong, can still hold the old code
+  until they expire. A browser that kept one code for every day, as the website's first version did, deletes it the first time it opens the
+  site again.</p>
+  <p><strong>Where you visit from.</strong> Cloudflare, which runs the website, tells it roughly where each visit comes from,
+  worked out from the internet address. Outside Europe the server keeps, with your visits, results and play statistics,
+  your internet address, the country, region, city, postal code and time zone it points to, the company whose network it is,
+  and a random code in a cookie, by which it knows the same browser when it comes back. The cookie lasts 400 days from your last
+  visit; clear the site's cookies and your next visit gets a new code. I use this to see where players are and how many come
+  back, and to run, protect and improve the website, never for advertising or to contact you, and nobody else gets it. The
+  website never asks your device where it is. From Quebec and Turkey it keeps the area alone, with no address and no code. In
+  Europe, or when the country is unknown, it keeps none of this and sets no cookie. It is kept for as long as it helps with
+  that, or until you ask me to delete it: open <a href="https://nodarkcorners.app/api/visitor">nodarkcorners.app/api/visitor</a>
+  in that browser and send me the code it shows. At most the country then stays, on results and statistics that lead to nobody, and
+  the database's restore points can hold the rest for 30 days more. (Cloudflare's own protection against abuse can record the address of any
+  request it blocks.)</p>
+  <p>The website sends play statistics too, with a random code made each time the page opens and never stored in your browser. They are the game's notes (the screens you open, the buttons
   you press, when you open, light or leave the day's room, how long you take, how far you get in a room, where you put your lanterns and when, how long you hold each, the hints you take, the settings you change,
   how a search for a game, a rematch or a sign-in went, whether you share a result, when the page is hidden and shown again, how fast the page opened, and errors), with the website's version, the kind of
   device (phone, tablet or computer), its system's name (never its version), your browser's language, in one word where your visit came from (such as TikTok, Google or a
   friend's link; never the address of the page you came from), whether you have been here before, on how many days
-  you have lit the Daily Challenge in that browser and how your last one went (how long ago, whether you lit it, your time and whether you took a hint). No code links one visit to the next. The times and lanterns in the notes could
-still show that two visits, or a visit and a result or an account, came from the same player; I do not match them up. Outside Europe they are always on; in
+  you have lit the Daily Challenge in that browser and how your last one went (how long ago, whether you lit it, your time and whether you took a hint). In Europe no code links one visit to the next. The times and lanterns in the notes could still show that two visits there came from
+  the same player, or anywhere that a visit and an account did; I do not match them up. Outside Europe they are always on; in
   Europe, or when the country is unknown, they are off unless you turn them on in the settings (the gear, then Play
   statistics). When they are off, the website
   sends none of these notes. Notes not yet sent when the page closes are lost; your browser keeps only your choice. Your past days
@@ -180,9 +188,9 @@ still show that two visits, or a visit and a result or an account, came from the
   browser's own storage on that device; clearing the site's data removes them.
   When you open the menu, your browser sends those days' numbers, times and hints to the server, which tells it how each
   ranks now and keeps nothing of it.
-  If you play Rush or Turf, your player's number and its secret key are kept there too. The website uses no cookies of its own, no ads and no
-  analytics service: its play statistics go only to the game's own server. An account is your choice.</p>
-  <p>The server also counts, for everybody, how often each page is opened, hour by hour. These are numbers only: no code, no
+  If you play Rush or Turf, your player's number and its secret key are kept there too. Apart from the cookie described above the website has no cookies of its own. It has no ads and no analytics service: its play statistics go only to the game's own server. An account is your choice.</p>
+  <p>The server also counts, for everybody, how often each page is opened and how often things happen there (a sign-in, a
+  rematch, a friend's link opened, a picture chosen), hour by hour. These are numbers only: no code, no
   address, no country, nothing about your device.</p>
   <p><strong>Feedback.</strong> If you type a note in the website's Feedback box and press Send, the server keeps what you
   typed, with the time, the screen and the day's number you sent it from, the website's version, the kind of device and
@@ -190,15 +198,13 @@ still show that two visits, or a visit and a result or an account, came from the
   improve the game. They carry no code and no address, so they say who you are only if you write it yourself: please leave
   out anything you would rather I did not keep, and email me if you want an answer. I keep a note until I no longer need
   it; if you want yours deleted, write to me with roughly when you sent it and what it said, and I will find it and delete it.</p>
-  <p>How long it is kept: each result's day code is replaced as described above, and results are kept with no name and no lasting ID
-  (each day's ranking, and how hard each room really was). Play statistics are kept with no name. Outside Europe they are kept as
+  <p>How long it is kept: each result's day code is replaced as described above, and results are kept with no name (each day's ranking, and how hard each room really was); outside Europe with where they were sent from, as told above. Play statistics are kept with no name. Outside Europe they are kept as
   they arrive, with the page's random code and the error reports. In Europe, and wherever the server cannot tell the country, that code is removed and error
   reports are deleted at most 90 days after they arrived, and the time each batch arrived is cut to the hour. Notes that arrived before December 30th, 2026
-  follow the rule for Europe wherever they came from. Internet addresses are never stored by the website's server or
-  database.</p>
-  <p>What the website stores about the Daily Challenge does not say who you are: there is no name, no address and no lasting ID with it (the
-  two exceptions are what you choose to write in a Feedback note, above, and a link made for one person, below). So it does not tell me which
-  daily results are "yours", and I will not try to identify you to find out. If you race others or have an account, the website keeps what
+  follow the rule for Europe wherever they came from. From Europe no internet address is ever stored.</p>
+  <p>What the website stores about the Daily Challenge has no name with it (the
+  two exceptions are what you choose to write in a Feedback note, above, and a link made for one person, below). From Europe it has no address and
+  no lasting ID either, so it does not tell me which daily results are "yours". Wherever you are, I will not try to find out who you are. If you race others or have an account, the website keeps what
   <a href="#rush-and-turf">Rush and Turf, and signing in</a> tells; if you have an account by email, write to me from that address, and I can
   find it. If you are in Europe, the law gives you
   rights over personal data about you (to see it, correct it, delete it, limit or object to its use, and to complain to
@@ -208,8 +214,8 @@ still show that two visits, or a visit and a result or an account, came from the
   internet address to deliver and protect the website rests on the same interest, and a Feedback note on my legitimate
   interest in hearing what players think. Your player in Rush and Turf rests on my legitimate interest in running fair games between
   players who asked to play. I keep your account because you asked for it (a contract, in the law's words). Outside Europe, play statistics rest on
-  my legitimate interest in finding and fixing rooms that are too hard, too easy or broken, without your name, an account
-  or a lasting ID. In Europe they are sent only if you turn them on:
+  my legitimate interest in finding and fixing rooms that are too hard, too easy or broken, without your name or an account, and what is kept of where you
+  visit from on the same interest in running and improving the website. In Europe they are sent only if you turn them on:
   that is your consent, and you can take it back in the settings (the gear, then Play statistics) at any time.</p>
   <p><strong>Links made for one person.</strong> I sometimes send someone (a video maker, for example) a link to a page
   of rooms from the app: nodarkcorners.app/c/ followed by a short code. It opens the demo, nodarkcorners.app/demo, which
@@ -233,7 +239,8 @@ still show that two visits, or a visit and a result or an account, came from the
   <p>Other players see your name, your picture, your Elo and how you played, and may race a recording of one of
   your races. Nobody can write to anybody. When no other player is free you play a bot, which has a made-up name too. If
   you leave a game of Turf before it begins, a bot may play it in your place under your name.</p>
-  <p>The recording of a race is deleted after about a month, unless a link that you or a friend made still shows it.
+  <p>After about a month nobody can race a recording of yours any more, unless a link that you or a friend made still shows it.
+  I keep the recording itself until you delete your player.
   Your player and the rest of its games I keep until you delete it. Without an account you do that in the settings: the
   three lines at the top right, Settings, then "Delete my player". Then your name, your picture, your Elo, your links
   and your recordings are gone at once. A race or a game that somebody else was in stays for them, under another made-up
@@ -289,16 +296,19 @@ still show that two visits, or a visit and a result or an account, came from the
     <li><strong>Day codes:</strong> your device keeps each one for its day and the two after it, and forgets it the
     first time the game, or the website, is opened after that (if that day's result is still waiting to be sent, once it
     has gone). On the server, two days after a day stops taking results, each result's code is replaced by a new random
-    one, on the notes of the hints given too (in Europe those notes are deleted), so no code ties the result to your device any more. The database's
+    one, on the notes of the hints given too (those from Europe and from the app are deleted), so that code no longer ties the result to your device. The database's
 own restore copies, which Cloudflare keeps for 30 days so that a mistake can be undone, hold the old code until they
     expire; they are used for nothing else.</li>
-    <li><strong>Daily results:</strong> kept with no name and no lasting ID: each day's ranking, and how hard each room really
-    was. An account on the website also keeps your own days, as described above.</li>
+    <li><strong>Daily results:</strong> kept with no name: each day's ranking, and how hard each room really was. Those from the website outside Europe are kept with
+    where they were sent from, as described above. An account on the website also keeps your own days, as described above.</li>
     <li><strong>Play statistics:</strong> Outside Europe, play statistics are kept as they arrive, with their launch codes and error reports and no name.
     In Europe, and wherever the server cannot tell the country, launch codes are removed and error reports deleted after 90 days; the rest is kept, with no name and no code.
-    There each note keeps the time it happened, and the time each batch arrived is cut to the hour. Notes that arrived before December 30th, 2026
+    There each note keeps the time it happened, and the time each batch arrived is cut to the hour. If you turned play statistics on
+    yourself in the app, yours follow this rule wherever you are. Notes that arrived before December 30th, 2026
     follow the rule for Europe wherever they came from.</li>
-    <li><strong>Internet addresses:</strong> never stored by our server or database. (When you sign in on
+    <li><strong>Internet addresses:</strong> never stored with anything the game sends, nor from a visit to the website from Europe,
+    Quebec or Turkey. The website keeps those of its other visitors, as described above, for as long as they help me run and improve it, or until
+    you ask me to delete yours. (When you sign in on
     the website, a scrambled form of the address is used for a day or two to count codes and wrong passwords, as described
     above.)</li>
     <li><strong>Game Center:</strong> Apple keeps your times and achievements there as long as you keep your Apple
@@ -315,6 +325,7 @@ own restore copies, which Cloudflare keeps for 30 days so that a mistake can be 
     country. Off stops them at once and deletes those waiting to be sent.</li>
     <li>Play statistics on the website: in Europe, the settings (the gear), then Play statistics. On the website they are
     always on outside Europe.</li>
+    <li>The website's cookie: clear the site's cookies in your browser at any time.</li>
     <li>If you would rather the game sent nothing at all, turn Game Center off in its Settings, open the game with your device's
     internet connection already turned off, and keep it off while you play: every chapter room plays the same, but the
     Daily Challenge cannot fetch its room.</li>
@@ -412,7 +423,10 @@ it. So it does not tell me which of it is "yours", and I will not try to identif
   database, never combined with anything else, never shared or sold, and never used to contact anyone, to build a
   profile of anyone, or for advertising.</p>
   <p>On the website, accounts are meant for people of 13 and older. Children can play without an account, under a made-up name. If your child has made an
-  account, write to me and I will delete it.</p>
+  account, write to me and I will delete it. Of a visit the website keeps the same for everybody (<a href="#website">Where you visit from</a>): outside
+  Europe the internet address and the cookie's code. I use them only for the internal operations of the website: running it, protecting it, and
+  seeing how many visitors come back and from where. They are never used to contact anyone, to build a profile of anyone, or for advertising. A
+  parent can have them deleted: write to me.</p>
 
   <h2>Sharing with others</h2>
   <p>No information from the game is sold to anyone, or shared with anyone but Apple, while
